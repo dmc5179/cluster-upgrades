@@ -81,6 +81,7 @@ def _write_text(path, text):
 
 def _load_cluster_rules(args, tempdir):
     value, warnings, readable = read_mirror_resources(args.oc, args.timeout)
+    # Printed once here (stderr); the report keeps them only in its JSON "warnings" list.
     for warning in warnings:
         print("warning: " + warning, file=sys.stderr)
     if not readable and not args.idms:
@@ -217,9 +218,16 @@ def _cluster_info(args):
     conditions = {}
     for name in ("Upgradeable", "Failing", "Progressing"):
         condition = next((item for item in status.get("conditions", [])
-                          if item.get("type") == name), {})
+                          if item.get("type") == name), None)
+        if condition is None and name == "Upgradeable":
+            # The CVO only sets Upgradeable when something blocks upgrades; absence means none.
+            conditions[name] = {"status": "True",
+                                "message": "no Upgradeable condition (nothing blocking upgrades)"}
+            continue
+        condition = condition or {}
+        lines = (condition.get("message") or "").splitlines()
         conditions[name] = {"status": condition.get("status", "Unknown"),
-                            "message": (condition.get("message") or "").splitlines()[0]}
+                            "message": lines[0] if lines else ""}
     return {"current_version": completed or desired, "desired_version": desired,
             "conditions": conditions,
             "warning": "cluster is progressing" if conditions["Progressing"]["status"] == "True" else None}
@@ -236,8 +244,6 @@ def _counts(results):
 
 
 def _print_report(report):
-    for warning in report["warnings"]:
-        print(f"warning: {warning}")
     print(f"target version: {report['target_version']}")
     print(f"target digest: {report['target_digest']}")
     print(f"payload image count: {report['payload_image_count']}")

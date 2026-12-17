@@ -36,7 +36,7 @@ air-gapped (disconnected) clusters whose images are mirrored into the enclave wi
 
 - [ ] openshift upgrade preflight checks
   - Status: tool built and tested locally and live against Red Hat registries (2026-12-16);
-    read-only validation on a connected lab cluster in progress.
+    read-only validation on a connected lab cluster done (2026-12-17).
 - [ ] OLM operator upgrade preflight checks
   - Status: tool built and tested locally and live against Red Hat registries (2026-12-16);
-    read-only validation on a connected lab cluster in progress.
+    read-only validation on a connected lab cluster done (2026-12-17).

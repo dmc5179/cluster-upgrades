@@ -106,6 +106,25 @@ class OCPPreflightTests(unittest.TestCase):
         self.assertIn("cluster current version: 4.22.10", output.getvalue())
         self.assertIn("Upgradeable=True", output.getvalue())
 
+    def test_cluster_conditions_as_on_a_real_healthy_cluster(self):
+        """Real clusters omit Upgradeable when nothing blocks and leave Failing without a message."""
+        with tempfile.TemporaryDirectory() as tempdir:
+            root = Path(tempdir)
+            for item in Path(CLUSTER).iterdir():
+                shutil.copy(item, root / item.name)
+            version = json.loads((root / "clusterversion.json").read_text(encoding="utf-8"))
+            version["status"]["conditions"] = [
+                {"type": "RetrievedUpdates", "status": "True"},
+                {"type": "Failing", "status": "False"},
+                {"type": "Progressing", "status": "False", "message": "Cluster version is 4.22.10"},
+            ]
+            (root / "clusterversion.json").write_text(json.dumps(version), encoding="utf-8")
+            os.environ["PREFLIGHT_FAKE_OC_FIXTURES"] = str(root)
+            code, output, error = self.run_cli(["--from-cluster", "--release-info-json", RELEASE])
+        self.assertEqual((code, error), (0, ""))
+        self.assertIn("Upgradeable=True", output)
+        self.assertIn("Failing=False", output)
+
     def test_cluster_empty_mirrors_merge_identity_idms(self):
         with tempfile.TemporaryDirectory() as tempdir:
             root = Path(tempdir)
