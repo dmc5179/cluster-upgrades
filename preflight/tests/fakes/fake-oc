@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only oc fake backed by tests/fixtures/ocp-cluster."""
 import os
+import json
 import sys
 
 
@@ -11,8 +12,20 @@ def emit(name):
 
 
 args = sys.argv[1:]
-if args[:2] == ["get", "imagedigestmirrorset,imagetagmirrorset,imagecontentsourcepolicy"]:
-    emit("mirror-rules.json")
+mirror_kinds = {"imagedigestmirrorsets": "ImageDigestMirrorSet",
+                "imagetagmirrorsets": "ImageTagMirrorSet",
+                "imagecontentsourcepolicies": "ImageContentSourcePolicy"}
+if args[:1] == ["get"] and len(args) > 1 and args[1] in mirror_kinds:
+    forbidden = os.environ.get("PREFLIGHT_FAKE_FORBIDDEN_KINDS", "").split(",")
+    if args[1] in forbidden:
+        print(f'Error from server (Forbidden): {args[1]} is forbidden', file=sys.stderr)
+        raise SystemExit(1)
+    with open(os.path.join(os.environ["PREFLIGHT_FAKE_OC_FIXTURES"], "mirror-rules.json"),
+              encoding="utf-8") as stream:
+        value = json.load(stream)
+    value["items"] = [item for item in value.get("items", [])
+                      if item.get("kind") == mirror_kinds[args[1]]]
+    print(json.dumps(value))
 elif args[:4] == ["get", "configmap", "-n", "openshift-config-managed"]:
     name = os.environ.get("PREFLIGHT_FAKE_SIGNATURES", "signatures.json")
     emit(name)

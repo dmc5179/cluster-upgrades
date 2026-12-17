@@ -1,0 +1,15 @@
+[
+  {"schema":"olm.package","name":"example-operator","defaultChannel":"stable"},
+  {"schema":"olm.channel","name":"stable","package":"example-operator","entries":[
+    {"name":"example-operator.v1.0.0"},
+    {"name":"example-operator.v1.0.1","replaces":"example-operator.v1.0.0","skipRange":">=0.9.0 <1.0.1"},
+    {"name":"example-operator.v1.0.2","replaces":"example-operator.v1.0.1","skipRange":">=0.9.0 <1.0.2"},
+    {"name":"example-operator.v1.0.3","replaces":"example-operator.v1.0.2","skipRange":">=0.9.0 <1.0.3"},
+    {"name":"example-operator.v1.0.4","replaces":"example-operator.v1.0.3","skipRange":">=0.9.0 <1.0.4"}
+  ]},
+  {"schema":"olm.bundle","name":"example-operator.v1.0.0","package":"example-operator","image":"registry.example/example-operator-bundle:1.0.0","properties":[{"type":"olm.package","value":{"packageName":"example-operator","version":"1.0.0"}}]},
+  {"schema":"olm.bundle","name":"example-operator.v1.0.1","package":"example-operator","image":"registry.example/example-operator-bundle:1.0.1","properties":[{"type":"olm.package","value":{"packageName":"example-operator","version":"1.0.1"}}]},
+  {"schema":"olm.bundle","name":"example-operator.v1.0.2","package":"example-operator","image":"registry.example/example-operator-bundle:1.0.2","properties":[{"type":"olm.package","value":{"packageName":"example-operator","version":"1.0.2"}}]},
+  {"schema":"olm.bundle","name":"example-operator.v1.0.3","package":"example-operator","image":"registry.example/example-operator-bundle:1.0.3","properties":[{"type":"olm.package","value":{"packageName":"example-operator","version":"1.0.3"}}]},
+  {"schema":"olm.bundle","name":"example-operator.v1.0.4","package":"example-operator","image":"registry.example/example-operator-bundle:1.0.4","properties":[{"type":"olm.package","value":{"packageName":"example-operator","version":"1.0.4"}}]}
+]

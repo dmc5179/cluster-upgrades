@@ -11,10 +11,10 @@ import tempfile
 from .checker import check_images
 from .mirrors import Rule, load_rules, matching_rule, merge_rules, split_pullspec
 from .olm_catalog import extract_package, load_fbc, parse_catalog
-from .olm_graph import PathError, between, resolve_path
+from .olm_graph import Path as GraphPath, PathError, between, resolve_path, upgrades_from
 from .olm_images import collect_images
 from .olm_semver import Version, matches
-from .ocrun import run as run_oc
+from .ocrun import read_mirror_resources, run as run_oc
 from .report import exit_code, summary
 
 
@@ -34,6 +34,8 @@ def parser():
     target.add_argument("--to-version")
     target.add_argument("--to-csv")
     result.add_argument("--all-between", action="store_true")
+    result.add_argument("--ignore-installplan", action="store_true",
+                        help="ignore a pending manual InstallPlan when selecting the image path")
     result.add_argument("--idms", action="append", default=[], metavar="FILE")
     result.add_argument("--authfile")
     result.add_argument("--check-blobs", action="store_true",
@@ -81,7 +83,7 @@ def _main(args):
     if args.from_cluster:
         if not args.subscription or not args.namespace:
             raise ValueError("--from-cluster requires --subscription and --namespace")
-        cluster = _cluster_inputs(args.oc, args.subscription, args.namespace)
+        cluster = _cluster_inputs(args.oc, args.subscription, args.namespace, args.idms)
         args.package = args.package or cluster["package"]
         args.channel = args.channel or cluster["channel"]
         args.catalog_image = args.catalog_image or cluster["catalog_image"]
@@ -117,7 +119,10 @@ def _main(args):
         start = args.from_csv or args.from_version
         target = args.to_csv or args.to_version
         resolver = between if args.all_between else resolve_path
-        resolved = resolver(channel, catalog.bundles, start, target)
+        catalog_resolved = resolver(channel, catalog.bundles, start, target)
+        comparison, comparison_reason, resolved, path_reason = _select_cluster_path(
+            channel, catalog.bundles, start, cluster, catalog_resolved, target,
+            resolver, args.ignore_installplan)
         images = collect_images(resolved.bundles, args.catalog_image)
         installed = _dependency_versions(args.dependency_version)
         if cluster:
@@ -138,7 +143,8 @@ def _main(args):
             workers=args.workers, insecure_hosts=args.insecure_host, timeout=TIMEOUT,
             skopeo=args.skopeo, check_blobs=args.check_blobs, ca_file=args.ca_file)
         payload = _payload(args, channel_name, start, target, resolved, images,
-                           dependencies, results, cluster)
+                           dependencies, results, cluster, comparison,
+                           comparison_reason, path_reason)
         _print(payload)
         if args.json:
             with open(args.json, "w", encoding="utf-8") as stream:
@@ -207,6 +213,74 @@ def _run_oc(oc, arguments):
     return json.loads(run_oc(oc, arguments, TIMEOUT).stdout)
 
 
+def _pending_target(pending, installed, bundles):
+    """Return the newest non-installed CSV named by a pending InstallPlan."""
+    candidates = [name for name in pending if name != installed]
+    return _newest_csv(candidates, bundles)
+
+
+def _legal_upgrade(channel, bundles, installed, candidate):
+    entries = {entry.name: entry for entry in channel.entries}
+    old = entries.get(installed)
+    new = entries.get(candidate)
+    return bool(old and new and upgrades_from(new, old, bundles))
+
+
+def _select_cluster_path(channel, bundles, installed, cluster, catalog_path,
+                         requested_target, resolver, ignore_installplan):
+    """Classify cluster state and put a legal pending manual plan first."""
+    if not cluster:
+        return None, None, catalog_path, "catalog-resolved path"
+    catalog_hops = [bundle.name for bundle in catalog_path.bundles]
+    catalog_next = catalog_hops[0] if catalog_hops else None
+    pending = cluster.get("pending_installplan", [])
+    pending_target = _pending_target(pending, installed, bundles)
+    current = cluster.get("current_csv")
+    comparison = "UNKNOWN"
+    reason = "no comparable Subscription state"
+
+    if pending_target:
+        legal = _legal_upgrade(channel, bundles, installed, pending_target)
+        if pending_target == catalog_next:
+            comparison, reason = "MATCH", "pending InstallPlan matches catalog next hop"
+        elif legal:
+            comparison = "STALE-INSTALLPLAN"
+            reason = (f"pending InstallPlan targets {pending_target}; catalog now offers newer "
+                      f"{catalog_next}; approving the InstallPlan installs {pending_target}")
+        else:
+            comparison = "MISMATCH"
+            reason = f"pending InstallPlan target {pending_target} is not a legal upgrade in the channel"
+
+        if legal and not ignore_installplan:
+            continuation = resolver(channel, bundles, pending_target, requested_target)
+            warnings = list(dict.fromkeys(catalog_path.warnings + continuation.warnings))
+            chosen = GraphPath([bundles[pending_target]] + continuation.bundles,
+                               continuation.head, warnings)
+            return comparison, reason, chosen, (
+                f"pending manual InstallPlan target {pending_target} first, then catalog-resolved path")
+        if ignore_installplan:
+            return comparison, reason, catalog_path, "catalog-resolved path (--ignore-installplan)"
+        return comparison, reason, catalog_path, "catalog-resolved path; pending target is not legal"
+
+    if current and current != installed:
+        legal = _legal_upgrade(channel, bundles, installed, current)
+        if current == catalog_next:
+            comparison, reason = "MATCH", "Subscription currentCSV matches catalog next hop"
+        elif legal:
+            comparison = "STALE-CURRENTCSV"
+            reason = (f"Subscription currentCSV is {current}; catalog now offers newer "
+                      f"{catalog_next}; OLM is already targeting {current}")
+        else:
+            comparison, reason = ("MISMATCH",
+                f"Subscription currentCSV {current} is not a legal upgrade in the channel")
+    elif not catalog_hops:
+        comparison, reason = "MATCH", "up-to-date"
+    else:
+        comparison = "MISMATCH"
+        reason = "Subscription appears up-to-date but catalog predicts a path"
+    return comparison, reason, catalog_path, "catalog-resolved path"
+
+
 def _survey(args):
     """Survey all classic OLM Subscriptions using one batch read per resource."""
     scope = ["-n", args.namespace] if args.namespace else ["-A"]
@@ -222,9 +296,16 @@ def _survey(args):
 
     cluster_rules = []
     cluster_resources = None
+    mirror_warnings = []
     if not args.no_check:
-        cluster_resources = _run_oc(args.oc, ["get",
-            "imagedigestmirrorset,imagetagmirrorset,imagecontentsourcepolicy", "-o", "json"])
+        cluster_resources, mirror_warnings, readable = read_mirror_resources(args.oc, TIMEOUT)
+        for warning in mirror_warnings:
+            print("warning: " + warning, file=sys.stderr)
+        if not readable and not args.idms:
+            raise RuntimeError("cannot read mirror rules from the cluster (forbidden); pass the "
+                "IDMS/ITMS files with --idms, or grant get/list on imagedigestmirrorsets, "
+                "imagetagmirrorsets (config.openshift.io) and imagecontentsourcepolicies "
+                "(operator.openshift.io)")
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".json") as stream:
             json.dump(cluster_resources, stream)
             stream.flush()
@@ -254,8 +335,10 @@ def _survey(args):
     counts = Counter(row["comparison"] for row in rows)
     report = {"mode": "all-subscriptions", "subscriptions": rows,
               "summary": {name: counts.get(name, 0) for name in
-                          ("MATCH", "MISMATCH", "UNKNOWN")},
-              "subscription_count": len(rows), "csv_count": csv_count}
+                          ("MATCH", "STALE-INSTALLPLAN", "STALE-CURRENTCSV",
+                           "MISMATCH", "UNKNOWN")},
+              "subscription_count": len(rows), "csv_count": csv_count,
+              "warnings": mirror_warnings}
     _print_survey(report)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as stream:
@@ -315,29 +398,27 @@ def _survey_subscription(args, subscription, source_by_key, plan_by_key, rules,
         row["reason"] = f"catalog/path prediction failed: {exc}"
         return row, []
 
-    path_names = [bundle.name for bundle in predicted.bundles]
+    catalog_path_names = [bundle.name for bundle in predicted.bundles]
     row.update({"channel": selected_channel, "channel_head": predicted.head.name,
-                "predicted_path": path_names,
-                "predicted_next_hop": path_names[0] if path_names else None})
-    expected = None
-    if pending:
-        candidates = [item for item in pending if item != installed]
-        expected = _newest_csv(candidates, catalog.bundles)
-        row["reason"] = "pending InstallPlan"
+                "predicted_path": catalog_path_names,
+                "predicted_next_hop": catalog_path_names[0] if catalog_path_names else None})
+    cluster = {"installed_csv": installed, "current_csv": current,
+               "pending_installplan": pending}
+    comparison, reason, check_path, path_reason = _select_cluster_path(
+        channel, catalog.bundles, installed, cluster, predicted, None,
+        resolve_path, args.ignore_installplan)
+    row.update({"comparison": comparison, "reason": reason,
+                "check_path": [bundle.name for bundle in check_path.bundles],
+                "path_reason": path_reason})
+    target_csv = _pending_target(pending, installed, catalog.bundles)
+    if target_csv:
+        row["expected_next_hop"] = target_csv
     elif current and current != installed:
-        expected = current
-        row["reason"] = "Subscription currentCSV"
-    elif not path_names:
-        row["comparison"], row["reason"] = "MATCH", "up-to-date"
-    else:
-        row["comparison"], row["reason"] = "MISMATCH", "Subscription appears up-to-date but catalog predicts a path"
-    if expected is not None:
-        row["comparison"] = "MATCH" if row["predicted_next_hop"] == expected else "MISMATCH"
-        row["expected_next_hop"] = expected
+        row["expected_next_hop"] = current
 
     results = []
     if not args.no_check:
-        images = collect_images(predicted.bundles, catalog_image)
+        images = collect_images(check_path.bundles, catalog_image)
         check_rules = list(rules)
         if matching_rule(catalog_image, check_rules) is None:
             repository, _, reference_type = split_pullspec(catalog_image)
@@ -396,17 +477,28 @@ def _print_survey(report):
         print(f"{row['comparison']} {identity}: {row['reason']}")
         print(f"  installed={row['installedCSV']} current={row['currentCSV']} next={row['predicted_next_hop']}")
         print(f"  path: {path}")
+        if "path_reason" in row:
+            print(f"  check path ({row['path_reason']}): " +
+                  (" -> ".join(row["check_path"]) or "<empty>"))
+    for warning in report["warnings"]:
+        print(f"warning: {warning}")
     print(" ".join(f"{key}={value}" for key, value in report["summary"].items()))
 
 
-def _cluster_inputs(oc, subscription, namespace):
+def _cluster_inputs(oc, subscription, namespace, idms_files):
     sub = _run_oc(oc, ["get", "subscription.operators.coreos.com", subscription,
                        "-n", namespace, "-o", "json"])
     spec, status = sub.get("spec", {}), sub.get("status", {})
     source = _run_oc(oc, ["get", "catalogsource", spec["source"], "-n",
                           spec.get("sourceNamespace", "openshift-marketplace"), "-o", "json"])
-    mirrors = _run_oc(oc, ["get", "imagedigestmirrorset,imagetagmirrorset,imagecontentsourcepolicy",
-                           "-o", "json"])
+    mirrors, warnings, readable = read_mirror_resources(oc, TIMEOUT)
+    for warning in warnings:
+        print("warning: " + warning, file=sys.stderr)
+    if not readable and not idms_files:
+        raise RuntimeError("cannot read mirror rules from the cluster (forbidden); pass the "
+            "IDMS/ITMS files with --idms, or grant get/list on imagedigestmirrorsets, "
+            "imagetagmirrorsets (config.openshift.io) and imagecontentsourcepolicies "
+            "(operator.openshift.io)")
     csvs = _run_oc(oc, ["get", "csv", "-n", namespace, "-o", "json"])
     versions = _csv_versions(csvs, namespace)
     pending = []
@@ -420,7 +512,7 @@ def _cluster_inputs(oc, subscription, namespace):
             "installed_csv": status.get("installedCSV") or status.get("currentCSV"),
             "current_csv": status.get("currentCSV"), "catalog_image": source["spec"]["image"],
             "mirror_resources": mirrors, "dependency_versions": versions,
-            "pending_installplan": pending}
+            "pending_installplan": pending, "warnings": warnings}
 
 
 def _csv_versions(csvs, namespace):
@@ -445,7 +537,8 @@ def _write_cluster_rules(resources):
     return stream.name
 
 
-def _payload(args, channel, start, target, resolved, images, dependencies, results, cluster):
+def _payload(args, channel, start, target, resolved, images, dependencies, results, cluster,
+             comparison, comparison_reason, path_reason):
     by_image = {result.image: result for result in results}
     image_rows = []
     for image in images.images:
@@ -462,10 +555,13 @@ def _payload(args, channel, start, target, resolved, images, dependencies, resul
             "to": target or resolved.head.version,
             "mode": "all-between" if args.all_between else "olm-path",
             "head": resolved.head.name, "hops": [bundle.name for bundle in resolved.bundles],
-            "warnings": resolved.warnings, "dependencies": dependencies,
+            "warnings": resolved.warnings + (cluster["warnings"] if cluster else []),
+            "dependencies": dependencies,
             "required_gvks": images.required_gvks, "image_count": len(images.images),
             "images": image_rows, "summary": summary(results) if results else {},
-            "pending_installplan": cluster["pending_installplan"] if cluster else []}
+            "pending_installplan": cluster["pending_installplan"] if cluster else [],
+            "comparison": comparison, "comparison_reason": comparison_reason,
+            "path_reason": path_reason}
 
 
 def _print(payload):
@@ -474,6 +570,9 @@ def _print(payload):
     print(f"from: {payload['from']}")
     print(f"to: {payload['to']}")
     print(f"mode: {payload['mode']}")
+    print(f"path reason: {payload['path_reason']}")
+    if payload["comparison"]:
+        print(f"{payload['comparison']}: {payload['comparison_reason']}")
     print("hops:")
     for hop in payload["hops"]:
         print(f"  - {hop}")

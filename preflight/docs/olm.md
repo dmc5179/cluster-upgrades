@@ -66,6 +66,26 @@ Subscription namespace, and a referenced InstallPlan. An unapproved plan's CSV n
 plan or changes cluster state. `--catalog-file` can be added to use saved FBC content while retaining
 the cluster-derived package, channel, installed CSV, catalog image, mirrors, and dependency versions.
 
+For a pending manual InstallPlan, the image path starts with that plan's legal target CSV, then
+resolves from that CSV to the requested target (the channel head by default). This reflects what
+approval installs now, even when a newer catalog entry has become the preferred next hop. Use
+`--ignore-installplan` to resolve directly from the installed CSV as before. Human and JSON reports
+state which path was selected and why.
+
+## Permissions for a read-only account
+
+The built-in `cluster-reader` role covers ClusterVersion, Subscriptions, CatalogSources,
+InstallPlans, CSVs, and the release-signature ConfigMaps in `openshift-config-managed`. It does not
+allow the mirror-rule reads. Add `get` and `list` for `imagedigestmirrorsets` and
+`imagetagmirrorsets` in API group `config.openshift.io`, and `imagecontentsourcepolicies` in API
+group `operator.openshift.io`. Alternatively, pass oc-mirror's generated IDMS/ITMS files with
+repeatable `--idms`; a forbidden cluster kind produces a warning and the tool continues with the
+other readable kinds and supplied files.
+
+If all three cluster mirror-rule reads are forbidden, `--idms` is required. A `cluster-reader`
+account also cannot read the cluster pull secret, so provide a registry auth file explicitly with
+`--authfile`.
+
 ## All-Subscriptions survey
 
 ```console
@@ -76,7 +96,9 @@ python3 -m preflight.olm_preflight --from-cluster --all-subscriptions \
 Survey mode batch-reads Subscriptions, CatalogSources, InstallPlans, and CSVs, then reports each
 Subscription's installed/current CSV, pending unapproved InstallPlan CSVs, predicted next hop, and
 path to the channel head. It compares the prediction with the pending plan, then `currentCSV`, or
-requires an empty path for an up-to-date Subscription, reporting `MATCH`, `MISMATCH`, or `UNKNOWN`.
+requires an empty path for an up-to-date Subscription. Legal older pending targets are reported as
+`STALE-INSTALLPLAN`, and a legal older `currentCSV` as `STALE-CURRENTCSV`; neither is a mismatch or
+causes a nonzero survey exit by itself. Other results are `MATCH`, `MISMATCH`, or `UNKNOWN`.
 Omit `--namespace` for all namespaces. `--catalog-dir DIR` reads pre-extracted `DIR/<package>/`
 content; otherwise each needed package is extracted once per catalog image. `--no-check` skips all
 image checks; without it, each path is checked using cluster mirror rules merged cluster-first with

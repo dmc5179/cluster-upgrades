@@ -12,8 +12,21 @@ def main():
         name = "subscription.json"
     elif resource == "catalogsource":
         name = "catalogsource.json"
-    elif resource.startswith("imagedigestmirrorset"):
-        name = "mirror-list.json"
+    elif resource in ("imagedigestmirrorsets", "imagetagmirrorsets",
+                      "imagecontentsourcepolicies"):
+        forbidden = os.environ.get("PREFLIGHT_FAKE_FORBIDDEN_KINDS", "").split(",")
+        if resource in forbidden:
+            print(f"Error from server (Forbidden): {resource} is forbidden", file=sys.stderr)
+            return 1
+        kinds = {"imagedigestmirrorsets": "ImageDigestMirrorSet",
+                 "imagetagmirrorsets": "ImageTagMirrorSet",
+                 "imagecontentsourcepolicies": "ImageContentSourcePolicy"}
+        with open(os.path.join(root, "mirror-list.json"), encoding="utf-8") as stream:
+            value = json.load(stream)
+        value["items"] = [item for item in value.get("items", [])
+                          if item.get("kind") == kinds[resource]]
+        print(json.dumps(value))
+        return 0
     elif resource == "csv":
         name = "csv-list.json"
     elif resource == "installplan":

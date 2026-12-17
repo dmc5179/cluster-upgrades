@@ -146,10 +146,10 @@ work or if Codex isn't available. Every delegated task gets a runnable acceptanc
 | 4 Local negative test | Done (Codex `cx-preflight-negtest-20261216`) | `tests/harness/run_negative.sh`: 5/5 scenarios pass |
 | 1.3 Blob check (`--check-blobs`, opt-in) | Done (Codex `cx-preflight-blobs-`, `-blobfix-`, `-httpfixes-20261216`; adversarial review opencode `ses-ocu1-preflight-secreview-20261216`) | Live: 1,098 blob references across the 4.22.25 payload present; harness 13/13; review findings F2, F4–F9 fixed, F1 (env proxies) and F3 (3xx = present) kept as documented accepted behaviour |
 | 5 prep: read-only `oc` guard, OCP rule merge, OLM `--all-subscriptions` survey | Done (Codex `cx-preflight-clusterprep-20261216`) | All `oc` calls go through the `preflight/ocrun.py` allowlist (get, version, whoami, adm release info, image extract/info); survey compares predicted next hop with pending InstallPlan / `currentCSV`; 94 unit tests, harness 13/13 |
-| 5 Live cluster (read-only) | In progress | Finding: `cluster-reader` can't list IDMS/ITMS/ICSP, and `ocp_preflight --from-cluster` exits 2 instead of falling back to `--idms` files (fix pending) |
+| 5 Live cluster (read-only, connected lab cluster) | Partly done; final reruns pending (cluster API became unreachable) | Read-only access confirmed with `oc auth can-i`. OLM survey of 17 Subscriptions: 15 MATCH, 2 stale pending InstallPlans (created before newer skipRange bundles reached the catalog). Findings fixed (Codex `cx-preflight-b5fixes-20261216`): `cluster-reader` can't list IDMS/ITMS/ICSP (now warn and continue with `--idms` files); new `STALE-INSTALLPLAN` / `STALE-CURRENTCSV` classifications and InstallPlan-first image path (`--ignore-installplan` to opt out). Forbidden handling confirmed live; connected clusters have no signature ConfigMaps, so the signature check reports missing there |
 | 6 Docs | Done (Codex `cx-preflight-docs-20261216`) | `preflight/README.md`; findings files updated |
 
-Unit suite: 94 tests pass, 3 live tests skipped unless `PREFLIGHT_LIVE=1`
+Unit suite: 99 tests pass, 3 live tests skipped unless `PREFLIGHT_LIVE=1`
 (`python3 -m unittest discover -s tests` in `preflight/`).
 
 ## Still open

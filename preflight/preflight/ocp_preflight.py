@@ -17,7 +17,7 @@ from . import yamlmini
 from .checker import Result, check_images, _failure_type
 from .mirrors import (Rule, load_rules, matching_rule, merge_rules, render_strict_registries_conf,
                       resolve, rules_to_idms_yaml, split_pullspec)
-from .ocrun import run as run_oc
+from .ocrun import read_mirror_resources, run as run_oc
 from .report import exit_code as image_exit_code, result_dict
 
 
@@ -80,12 +80,17 @@ def _write_text(path, text):
 
 
 def _load_cluster_rules(args, tempdir):
-    value = _oc_json(args.oc, ["get",
-        "imagedigestmirrorset,imagetagmirrorset,imagecontentsourcepolicy",
-        "-o", "json"], args.timeout)
+    value, warnings, readable = read_mirror_resources(args.oc, args.timeout)
+    for warning in warnings:
+        print("warning: " + warning, file=sys.stderr)
+    if not readable and not args.idms:
+        raise RuntimeError("cannot read mirror rules from the cluster (forbidden); pass the "
+            "IDMS/ITMS files with --idms, or grant get/list on imagedigestmirrorsets, "
+            "imagetagmirrorsets (config.openshift.io) and imagecontentsourcepolicies "
+            "(operator.openshift.io)")
     path = os.path.join(tempdir, "cluster-mirror-rules.json")
     _write_text(path, json.dumps(value))
-    return load_rules([path])
+    return load_rules([path]), warnings
 
 
 def _inspect_tag(tag_ref, rules, args):
@@ -231,6 +236,8 @@ def _counts(results):
 
 
 def _print_report(report):
+    for warning in report["warnings"]:
+        print(f"warning: {warning}")
     print(f"target version: {report['target_version']}")
     print(f"target digest: {report['target_digest']}")
     print(f"payload image count: {report['payload_image_count']}")
@@ -263,7 +270,7 @@ def execute(args):
         raise ValueError("one of --idms or --from-cluster is required")
     arch = "amd64" if args.arch == "x86_64" else args.arch
     with tempfile.TemporaryDirectory(prefix="ocp-preflight-") as tempdir:
-        cluster_rules = _load_cluster_rules(args, tempdir) if args.from_cluster else []
+        cluster_rules, warnings = _load_cluster_rules(args, tempdir) if args.from_cluster else ([], [])
         rules = merge_rules(cluster_rules, load_rules(args.idms))
         target_ref = _target_digest_ref(args.to_image, rules, args)
         target_repo, digest_suffix, _ = split_pullspec(target_ref)
@@ -297,7 +304,7 @@ def execute(args):
         report = {"target_version": version, "target_digest": digest,
                   "target_image": target_ref, "payload_image_count": len(payload_images),
                   "summary": _counts(results), "results": [result_dict(item) for item in results],
-                  "signature_status": signature, "cluster": cluster}
+                  "signature_status": signature, "cluster": cluster, "warnings": warnings}
         _print_report(report)
         if args.json:
             _write_report(args.json, report)

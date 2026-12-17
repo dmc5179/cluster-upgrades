@@ -87,6 +87,12 @@ requires `--subscription` and `--namespace`; it reads the Subscription, CatalogS
 referenced InstallPlan. Cluster commands are read-only (`oc get`); the tools never start an upgrade,
 approve an InstallPlan, or change cluster state.
 
+For a read-only account, `cluster-reader` covers ClusterVersion, Subscriptions, CatalogSources,
+InstallPlans, CSVs, and the signature ConfigMaps in `openshift-config-managed`, but not IDMS, ITMS,
+or ICSP mirror rules. Grant the additional `get`/`list` permissions described in the usage docs or
+pass oc-mirror's IDMS/ITMS files with `--idms`. The account also cannot read the cluster pull secret;
+pass registry credentials with `--authfile`.
+
 To survey every classic OLM Subscription with batched reads, use `--from-cluster
 --all-subscriptions`; add `--namespace NS` to limit Subscriptions or `--catalog-dir DIR` for
 pre-extracted per-package catalog content. The report compares each predicted next hop with OLM's

@@ -31,6 +31,20 @@ Cluster mode also reads release-signature ConfigMaps and reports the current
 ClusterVersion and the Upgradeable, Failing, and Progressing conditions. Every
 cluster command is read-only.
 
+## Permissions for a read-only account
+
+The built-in `cluster-reader` role covers ClusterVersion, Subscriptions, CatalogSources,
+InstallPlans, CSVs, and the release-signature ConfigMaps in `openshift-config-managed`. It does not
+allow the mirror-rule reads. Add `get` and `list` for `imagedigestmirrorsets` and
+`imagetagmirrorsets` in API group `config.openshift.io`, and `imagecontentsourcepolicies` in API
+group `operator.openshift.io`. Alternatively, pass oc-mirror's generated IDMS/ITMS files with
+repeatable `--idms`; a forbidden cluster kind produces a warning and the tool continues with the
+other readable kinds and supplied files.
+
+If all three cluster mirror-rule reads are forbidden, `--idms` is required. A `cluster-reader`
+account also cannot read the cluster pull secret, so provide a registry auth file explicitly with
+`--authfile`.
+
 `--arch` defaults to `amd64`; `x86_64` is accepted as an alias. Use
 `--release-info-json` with previously saved `oc adm release info --pullspecs -o
 json` output when the release metadata must be supplied offline. `--oc` and

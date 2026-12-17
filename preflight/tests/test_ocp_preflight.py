@@ -129,6 +129,24 @@ class OCPPreflightTests(unittest.TestCase):
         self.assertEqual((code, error), (0, ""))
         self.assertIn("payload image count: 191", output)
 
+    def test_forbidden_cluster_kind_warns_and_file_rules_continue(self):
+        os.environ["PREFLIGHT_FAKE_FORBIDDEN_KINDS"] = "imagedigestmirrorsets"
+        with tempfile.NamedTemporaryFile("r", encoding="utf-8") as report:
+            code, _, error = self.run_cli(
+                ["--from-cluster", "--release-info-json", RELEASE, "--json", report.name])
+            value = json.load(report)
+        self.assertEqual(code, 0)
+        self.assertIn("imagedigestmirrorsets", error)
+        self.assertIn("rules for it were not read", value["warnings"][0])
+
+    def test_all_forbidden_without_files_is_error(self):
+        os.environ["PREFLIGHT_FAKE_FORBIDDEN_KINDS"] = (
+            "imagedigestmirrorsets,imagetagmirrorsets,imagecontentsourcepolicies")
+        code, _, error = self.run_cli(
+            ["--from-cluster", "--release-info-json", RELEASE], idms=False)
+        self.assertEqual(code, 2)
+        self.assertIn("cannot read mirror rules from the cluster (forbidden)", error)
+
 
 if __name__ == "__main__":
     unittest.main()

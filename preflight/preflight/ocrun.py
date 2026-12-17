@@ -1,6 +1,14 @@
 """Execute only explicitly read-only ``oc`` commands."""
 
+import json
 import subprocess
+
+
+MIRROR_RESOURCES = (
+    "imagedigestmirrorsets",
+    "imagetagmirrorsets",
+    "imagecontentsourcepolicies",
+)
 
 
 def run(oc, arguments, timeout=120):
@@ -29,3 +37,23 @@ def run(oc, arguments, timeout=120):
         detail = " ".join((completed.stderr or completed.stdout).strip().split())
         raise RuntimeError(f"oc exited {completed.returncode}: {detail}")
     return completed
+
+
+def read_mirror_resources(oc, timeout=120):
+    """Read each mirror kind independently, retaining kinds allowed by RBAC."""
+    items, warnings, readable = [], [], 0
+    for kind in MIRROR_RESOURCES:
+        try:
+            completed = run(oc, ["get", kind, "-o", "json"], timeout)
+        except RuntimeError as exc:
+            if "forbidden" not in str(exc).lower():
+                raise
+            warnings.append(f"{kind}: forbidden; rules for it were not read")
+            continue
+        value = json.loads(completed.stdout)
+        readable += 1
+        if value.get("kind") == "List":
+            items.extend(value.get("items", []))
+        else:
+            items.append(value)
+    return {"apiVersion": "v1", "kind": "List", "items": items}, warnings, readable
