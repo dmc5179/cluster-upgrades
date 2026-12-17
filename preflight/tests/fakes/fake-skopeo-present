@@ -1,0 +1,4 @@
+#!/bin/sh
+PREFLIGHT_FAKE_ALL_PRESENT=1
+export PREFLIGHT_FAKE_ALL_PRESENT
+exec python3 "$(dirname "$0")/fake_skopeo.py" "$@"

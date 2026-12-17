@@ -1,0 +1,20 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "config.openshift.io/v1",
+      "kind": "ImageDigestMirrorSet",
+      "spec": {"imageDigestMirrors": [
+        {"source": "registry.redhat.io/web-terminal", "mirrors": ["mirror.example:8443/web-terminal"]}
+      ]}
+    },
+    {
+      "apiVersion": "config.openshift.io/v1",
+      "kind": "ImageTagMirrorSet",
+      "spec": {"imageTagMirrors": [
+        {"source": "registry.redhat.io/redhat", "mirrors": ["mirror.example:8443/redhat"]}
+      ]}
+    }
+  ]
+}

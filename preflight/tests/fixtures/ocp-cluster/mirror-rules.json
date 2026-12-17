@@ -1,0 +1,23 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "config.openshift.io/v1",
+      "kind": "ImageDigestMirrorSet",
+      "metadata": {"name": "oc-mirror"},
+      "spec": {"imageDigestMirrors": [
+        {
+          "source": "quay.io/openshift-release-dev/ocp-v4.0-art-dev",
+          "mirrors": ["mirror.example:8443/ocp4/openshift4"],
+          "mirrorSourcePolicy": "NeverContactSource"
+        },
+        {
+          "source": "quay.io/openshift-release-dev/ocp-release",
+          "mirrors": ["mirror.example:8443/ocp4/release-images"],
+          "mirrorSourcePolicy": "NeverContactSource"
+        }
+      ]}
+    }
+  ]
+}

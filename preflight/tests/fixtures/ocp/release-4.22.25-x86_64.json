@@ -1,0 +1,3469 @@
+{
+  "image": "quay.io/openshift-release-dev/ocp-release@sha256:e753f017d635ed0d1f9a2c11e2a4737da00d6752851c488eb048ce2a04f5c0ce",
+  "digest": "sha256:e753f017d635ed0d1f9a2c11e2a4737da00d6752851c488eb048ce2a04f5c0ce",
+  "contentDigest": "sha256:e753f017d635ed0d1f9a2c11e2a4737da00d6752851c488eb048ce2a04f5c0ce",
+  "listDigest": "",
+  "config": {
+    "id": "",
+    "created": "2026-12-08T17:46:43Z",
+    "container_config": {},
+    "config": {
+      "User": "0",
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "container=oci",
+        "GODEBUG=x509ignoreCN=0,madvdontneed=1",
+        "ART_BUILD_ENGINE=konflux",
+        "ART_BUILD_DEPS_METHOD=cachi2",
+        "ART_BUILD_NETWORK=hermetic",
+        "ART_BUILD_DEPS_MODE=default",
+        "__doozer=merge",
+        "BUILD_RELEASE=202611210521.p2.g9fa3b46.assembly.stream.el9",
+        "BUILD_VERSION=v4.22.0",
+        "OS_GIT_MAJOR=4",
+        "OS_GIT_MINOR=22",
+        "OS_GIT_PATCH=0",
+        "OS_GIT_TREE_STATE=clean",
+        "OS_GIT_VERSION=4.22.0-202611210521.p2.g9fa3b46.assembly.stream.el9-9fa3b46",
+        "SOURCE_GIT_TREE_STATE=clean",
+        "__doozer_group=openshift-4.22",
+        "__doozer_key=cluster-version-operator",
+        "__doozer_uuid_tag=ose-cluster-version-rhel9-operator-v4.22.0-20261121.054409",
+        "__doozer_version=v4.22.0",
+        "OS_GIT_COMMIT=9fa3b46",
+        "SOURCE_DATE_EPOCH=1792656274",
+        "SOURCE_GIT_COMMIT=9fa3b469d7e5e381e6530db1dd9aad63d30139c9",
+        "SOURCE_GIT_TAG=v1.0.0-1726-g9fa3b469",
+        "SOURCE_GIT_URL=https://github.com/openshift/cluster-version-operator"
+      ],
+      "WorkingDir": "/",
+      "Entrypoint": [
+        "/usr/bin/cluster-version-operator"
+      ],
+      "Labels": {
+        "io.openshift.release": "4.22.25",
+        "io.openshift.release.base-image-digest": "sha256:e53771edab1eea4b1bb89e936c00b5945c46cfc3a3d26382e72106b947d37255"
+      }
+    },
+    "architecture": "amd64",
+    "size": 145471181,
+    "rootfs": {
+      "type": "layers",
+      "diff_ids": [
+        "sha256:7cceac9532fb47de2300e12368d659f540030eb545803d6123812a4d0f6a67ac",
+        "sha256:b3969835ece2f31d47dfe195f89b04cc947836c24b98ea0cf1d34049d1eccf67",
+        "sha256:119921dcefeeece16202740be2798ba76c946b15391b1ea99afb27f3f3c839c0",
+        "sha256:c48b496b481ba023fb88baf83e46683007a25c20094c37d1f4aca69aac995972",
+        "sha256:a8e11c1a46900387fe2e95f0fb293a8f3ccabecc21f1226a9c997b302a055ca4"
+      ]
+    },
+    "history": [
+      {
+        "created": "2026-12-08T17:46:43Z",
+        "comment": "Release image for OpenShift"
+      },
+      {
+        "created": "2026-12-08T17:46:43Z"
+      },
+      {
+        "created": "2026-12-08T17:46:43Z"
+      },
+      {
+        "created": "2026-12-08T17:46:43Z"
+      },
+      {
+        "created": "2026-12-08T17:46:43Z"
+      }
+    ],
+    "os": "linux"
+  },
+  "metadata": {
+    "kind": "cincinnati-metadata-v0",
+    "version": "4.22.25",
+    "previous": [
+      "4.21.10",
+      "4.21.11",
+      "4.21.12",
+      "4.21.13",
+      "4.21.14",
+      "4.21.15",
+      "4.21.16",
+      "4.21.17",
+      "4.21.18",
+      "4.21.19",
+      "4.21.20",
+      "4.21.21",
+      "4.21.22",
+      "4.21.23",
+      "4.21.24",
+      "4.21.25",
+      "4.21.26",
+      "4.21.27",
+      "4.21.28",
+      "4.21.29",
+      "4.21.30",
+      "4.21.31",
+      "4.21.32",
+      "4.21.33",
+      "4.21.34",
+      "4.21.35",
+      "4.21.36",
+      "4.21.37",
+      "4.21.38",
+      "4.21.39",
+      "4.21.40",
+      "4.21.41",
+      "4.21.42",
+      "4.21.43",
+      "4.21.44",
+      "4.21.45",
+      "4.21.6",
+      "4.21.7",
+      "4.21.8",
+      "4.21.9",
+      "4.22.0",
+      "4.22.1",
+      "4.22.10",
+      "4.22.11",
+      "4.22.12",
+      "4.22.13",
+      "4.22.14",
+      "4.22.15",
+      "4.22.16",
+      "4.22.17",
+      "4.22.18",
+      "4.22.19",
+      "4.22.2",
+      "4.22.20",
+      "4.22.21",
+      "4.22.22",
+      "4.22.23",
+      "4.22.24",
+      "4.22.3",
+      "4.22.4",
+      "4.22.5",
+      "4.22.6",
+      "4.22.7",
+      "4.22.8",
+      "4.22.9"
+    ],
+    "metadata": {
+      "url": "https://access.redhat.com/errata/RHSA-2026:108659"
+    }
+  },
+  "references": {
+    "kind": "ImageStream",
+    "apiVersion": "image.openshift.io/v1",
+    "metadata": {
+      "name": "4.22.25",
+      "creationTimestamp": "2026-12-08T17:46:43Z",
+      "annotations": {
+        "release.openshift.io/from-image-stream": "ocp/4.22-art-assembly-4.22.25"
+      }
+    },
+    "spec": {
+      "lookupPolicy": {
+        "local": false
+      },
+      "tags": [
+        {
+          "name": "agent-installer-api-server",
+          "annotations": {
+            "io.openshift.build.commit.id": "3009a273d73661ad6d265c2744b925ee78ff410a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/assisted-service"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:238ef196794ac4ff1395c17c5441eecc9e1e5cf05e94a0edc8a756608c40bb4b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "agent-installer-csr-approver",
+          "annotations": {
+            "io.openshift.build.commit.id": "8060a1ba0b3e8dd9b10097d49374c952fa805903",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/assisted-installer"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2e293b710627fc94289805ab9d237d3cf87e88689e143cc8044ce63bf7edd28a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "agent-installer-node-agent",
+          "annotations": {
+            "io.openshift.build.commit.id": "61df33aff9c80912ce8cc1db02d91caf35442c2c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/assisted-installer-agent"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f4ebf9fa41d8737206341eb340ba0ff08500b0a0191ea10f9e1ae88d24735843"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "agent-installer-orchestrator",
+          "annotations": {
+            "io.openshift.build.commit.id": "8060a1ba0b3e8dd9b10097d49374c952fa805903",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/assisted-installer"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:93b7b6e005467b93c00f17acedba455f7be05b5d13170ea964f349f26cc0c89a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "agent-installer-ui",
+          "annotations": {
+            "io.openshift.build.commit.id": "4a0a280d8e991465c27e497888693574d6f5ce17",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift-assisted/assisted-installer-ui"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f70ea5f113742e90560d0729ad2cc49dd9706f0b9163b68a15e19e96c8d9a8e4"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "agent-installer-utils",
+          "annotations": {
+            "io.openshift.build.commit.id": "286761397ca1d3e163d942994557a46e9da3e607",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/agent-installer-utils"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7d0558db8af2118257019b4c6573b47cece4f45058f32dd796e7d0d9ec2d7c2a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "apiserver-network-proxy",
+          "annotations": {
+            "io.openshift.build.commit.id": "28f3056f41ebed48e9001fc117a2c703afa45195",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/apiserver-network-proxy"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8abd099c2e4f17d60249d917297de7167f765429e54693c3e527b0b5d5a4253e"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "d3eb84fb6bc5707e5e468a1856c546a4afc7fe1c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-aws"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:eed388330ab05c32b9fa146744c25e62da81977878cbe6cd35631684a3fda180"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "1bbede906cf3fe604ecb44e67a56143a050795d3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-aws"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0b7014a1dd8d7136b5a5d12c9f241d7140fdbdf95dee4c2b631bfee8c0fa3c9c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-ebs-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "a7b4d36644d8c39534b10c32b36b50a19b460602",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/aws-ebs-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4ea12faf046ef06291cafa9896d2a432a4db7d7e7e9225dab192bc517ab9c32e"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-ebs-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "ac564599111768d06ab6c8347d7397aed7de3ed3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:96428f8d0ffce064d3204824b668443a7cf635402a6072d52b5acdbc644541c9"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-karpenter-provider-aws",
+          "annotations": {
+            "io.openshift.build.commit.id": "468941701234f2118c1ef0feac522ceefd7e2a79",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/aws-karpenter-provider-aws"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9e751917297547a6d03132f87653f3326f822afe90c1d50ca705bad5330e3c01"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-kms-encryption-provider",
+          "annotations": {
+            "io.openshift.build.commit.id": "9b6bfa21335847d1ddc42692fda5b1f2b92f9ae5",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/aws-encryption-provider"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4db17e7b91f6a2973bb503210bd0662212f2d82375483c5bede253d291161969"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "d6fc12eeca488cbc60b6df0fc24b1981fc7146b1",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-aws"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:315ba540a9c69c73c30304204988d6697be20fe053a04c481ae1ec3cd7bd3acc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-node-termination-handler",
+          "annotations": {
+            "io.openshift.build.commit.id": "5fa3b00a346068ced08dfc4fa529729a1e9d154f",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/aws-node-termination-handler"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c622450896bc4d1451a30751383db014ef2675ff261065d0d07eed271f6a219f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "aws-pod-identity-webhook",
+          "annotations": {
+            "io.openshift.build.commit.id": "4f99b2f67f4584cd9206db223aceb4bb40d47ed3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/aws-pod-identity-webhook"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:10ddb3fe8b9fd51c53f91634aeb0778ba769d55078d3f972aa42e1d945615c10"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "860d4598abe2de913eee30324bbcb9acbda10620",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-azure"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:23250e25b64be61cd150218f56368c713b86e482e1e7a9a3d22219ed11b04557"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-cloud-node-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "860d4598abe2de913eee30324bbcb9acbda10620",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-azure"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1acb04c3093154451551ceb3ebaea64bc21b8a4977b21ad0d97d56299a8c3b09"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "c37b1002920d7a22b95953d99ebabcb5c29da50b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-azure"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7d47956bdab3b5df35627572f2b86005e92a514c3d2435b4a8044ea55cea14eb"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-disk-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "51bdc527ae1b9723965fe5e911a3834ede228da0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/azure-disk-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0722fd8c3559bbc7e15fb3d960f83375ed3cb7e74d2242e4a2da3576027f14dc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-disk-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "ac564599111768d06ab6c8347d7397aed7de3ed3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4abb84c82fb3aba07fe7ccb7c1a6c6d7694b8ad1fccf891deef1bbfafd405b9b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-file-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "5f6f3b916602d9464ef700f366caf8729b4084df",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/azure-file-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1c7458b6427ae6921d51de3fdd216d747d805bbad72be58907036408f22ca9ca"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-file-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "ac564599111768d06ab6c8347d7397aed7de3ed3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:227349fbb383c9d13d572b3dee688b350baef2fe58c4327b3b727786437cbfb1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-kms-encryption-provider",
+          "annotations": {
+            "io.openshift.build.commit.id": "97f6de0b3c549f97724c9f3b40ee3dbd265adaae",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/azure-kubernetes-kms"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ff197c8d56cea93ffab7e85ea3ec3c621381835f15eb787ea5cdd119296eab54"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "097cbec451cafdde35ab60896272a6cb51537412",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-azure"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:47c33a3a182ec0fcfee758e9c858926d5cb5a7aa7ed0baf1b195cd4fd6029131"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-service-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "53aab4e456ef32ee93ea79fe895f6beb89d7d464",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/azure-service-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:86bdfa4871fdd72b8e4f6bbe22289eec28388a9f4939a3733c869f2957dc866b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "azure-workload-identity-webhook",
+          "annotations": {
+            "io.openshift.build.commit.id": "26ad8ad275b0deee1bfc72d6cfdf0b486399bf29",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/azure-workload-identity"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a482d6f4e8c30ed475c54b59b1fd9664a83d104d16165418f78fd4f5167f10a6"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "baremetal-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "2e7ebfd88481ede182d641070d63dd1b92b4db68",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-metal3"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:8bfdb21f971cb30f58010b6c5be2f151cea9f1e1955df76021bd60081b7594e9"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "baremetal-installer",
+          "annotations": {
+            "io.openshift.build.commit.id": "b0e30506bd5864ec523db86e8ea3d3c66176a8f2",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/installer"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4c62fc888507d14a7fb835045488dd8db0a0ef7bcd6d8e52ca8e22ec5fc127f9"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "baremetal-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "04889520a45f67b679f9655c76aad332ec349754",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-baremetal"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:50b1c846322f8ba8a2a1ce4b671f25155b0e923a3463253c9e11b4f92a5f392b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "baremetal-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "0d4a9db220b85efb8117193081e9b80da3f8bfc2",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/baremetal-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1a506705cb23a24306422cb43a21ef6b1dd138b83586827473da8b0a5411e03e"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "baremetal-runtimecfg",
+          "annotations": {
+            "io.openshift.build.commit.id": "aa922cd6455b4ec62b8a5429db800d307a895328",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/baremetal-runtimecfg"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:80806c13f03b06f566d02fca5c2489e42d30b89aee3c02a65de97aacb2ffed98"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cli",
+          "annotations": {
+            "io.openshift.build.commit.id": "682969f6eee555ac283220a285b316301f07c394",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oc",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubectl=1.35.9"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:38d26e20e576cbb92cd7ed1b5e5d5eb65004babe43415aaaa6eb3ecd7fd2e457"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cli-artifacts",
+          "annotations": {
+            "io.openshift.build.commit.id": "682969f6eee555ac283220a285b316301f07c394",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oc",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubectl=1.35.9"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6763d8d0a759d64e6e9f607b652ba0021d47ef5fd0361f74472f5d81d4a519a9"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cloud-credential-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "7e29af7019f60ce7846471b7a21b2e98570d26f5",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-credential-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:55652786a8aa9fb48d887d79bbfd70ccb0df275a0c5a22d4cbad5c181c70bf3d"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cloud-network-config-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "aab5deb03b8062f059309c2d8d248998d1940ec4",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-network-config-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c9bd2156d374e9ee135e466a4dcb0f3efd32693eadb761644e1603dee23b6ed0"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-authentication-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "ec977036e4972b7b100ca83f7892230ddfc56d05",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-authentication-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5c4aa54e18fa23a0771c1a6757c682d54cd7dd318ea9c4da84bef6bb87cddec1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-autoscaler",
+          "annotations": {
+            "io.openshift.build.commit.id": "575129aa2522a50814c7df11924ad3c5baefb3ef",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kubernetes-autoscaler"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fbed8f71caab12b149e5f0b5778099eb3c6685cfc3d7daa6b2bb2258c453f5cb"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-autoscaler-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "531e15b4bdf0bd18bd900cf64438402ac127da1e",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-autoscaler-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:134d21fb8d5d8db74ef51460571f95bf3c9557b08086a2b0a5b5f1fb974736b1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-baremetal-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "61cc2cf63c47b35bb2cfbea5151b9033c5a9be9b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-baremetal-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fe925517d737b27714a4640ecf1a1dd79d6421d51845fc6ee416040a12637844"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-bootstrap",
+          "annotations": {
+            "io.openshift.build.commit.id": "04f4aacc2992f29775c1a62c2e8db89077152ba8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-bootstrap"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9e9811dff5ee9b5b9584996cfb023f36524e79bafd8faf052f23752e349eaa8e"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-capi-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "dbe6fb7adbb4e1bcaeb14aec6742f28bd4d51b1b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:bcdb4f105a2f1cebca2742a90f12606e4c16c29f1d019a4f3e55ae07b2f0f647"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-capi-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "5edbbe4b21b0934885c7598cb833b9c566ca319a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-capi-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:04ece70e30aa655794c970d07f357ee5330e9ca8e7b6bcd906596ff387e49352"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-cloud-controller-manager-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "e94bb3877c6c0177f6b6d2247ff2a29c378252b5",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-cloud-controller-manager-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fe2f7b37dab07c39bda67c298c3f10ad48d865236f7195d5350c5c7938442466"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-config-api",
+          "annotations": {
+            "io.openshift.build.commit.id": "5e2e491300342f81e07168106240a2ad960431bd",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/api"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4088e59251024ee5a7b4231aa20efad4ba01290bb450ce26a301fe761a81d11c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-config-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "c1dcb96e35d2b7d2596dba735fc2db9b3a772bb6",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-config-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:284b6f1c15f2561bbada05110e18903cdf0b149971d72e7e3feacd60bd69d9ee"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-control-plane-machine-set-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "f94c9dacd695c065ada107c66bc74dcb2621578f",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-control-plane-machine-set-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4583da1d533fbef2e5a7155ba33ec189187eb90fd53159606b221344c1a8b763"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-csi-snapshot-controller-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "7aaacd74b124dc3c464d91d9588633fd02000b93",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-csi-snapshot-controller-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dd70df03a91b91d4c0b0a10bb4980437c362f4bf64d26f0521d0215de766cb89"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-dns-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "d49df560be48fb7b0e44fe26c17d950da2d28eb7",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-dns-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:aa6375a4dcd7e5ed2a699c09a541710dba245f339fe0115903d8244cb3871851"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-etcd-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "8e1795a01666e5618cbefda34f0bd1928bfc7023",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-etcd-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:242c4a6b4b53d1d44b13b9deee6cd96202fae3dfe912a5c7bedbc44716a4cf66"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-image-registry-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "95d2b2261d4bf3f62053781f1f3ea54e35a8052a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-image-registry-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9f0b541b265492154f87bcf93915b7e5d8f6ed4f11f5cc638609818335c122b6"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-ingress-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "b90068a57d6ae0139a8a8717f1e16f15407882f7",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-ingress-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:de7882cf61e2a66fbe6d21c594959f8d02a2c97cb9e7b3de4b4c71bdc2cae384"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-kube-apiserver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "b99173ad2a12fa8b60c317540a52aa5426f60e63",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-kube-apiserver-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:40508ecbcd98befc0911ce39ccbf507bb0f0d0659ad547028a2fea18f48e1f67"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-kube-controller-manager-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "cab37a8b6d19976051c70aa3b1e5f471297b0589",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-kube-controller-manager-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:43f28a54e420d8a3b02533bbb645f8489d46701ab871ba64f639b05a82dad69e"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-kube-scheduler-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "5ab7becc03a10e7b19bcd9f544dbe88940157dc7",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-kube-scheduler-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1209e9908a32108b17913d7eafc1f286373d0b80233b41f0778fb3d54cc34279"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-kube-storage-version-migrator-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "5798970535e520d94e2e02e63cd3d457035d71b7",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-kube-storage-version-migrator-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:068ee3dcba4581f0e8b9ceb88f22794c8a9a0f0e08314938e9ed6ac823021cbc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-machine-approver",
+          "annotations": {
+            "io.openshift.build.commit.id": "6979c00d2641642e71854ebb482679be0daebc7c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-machine-approver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0e3528e88a09e8290e94e8f8c8e200db87bb54cc061bbce33bee3f68370654c2"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-monitoring-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "7e452df90f68a0fcd9203300ef9e43ad274338cb",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-monitoring-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2f1b138303b2a847a47122a3c0d070c992ac65ad39002d52c6fd9375e824a552"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-network-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "c3e2e335a4d52f4e5f97e35a9428305bd8075a94",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-network-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b74534408d0585c6266b0a0c2ae0f41a25ec117a6c25a5d864368625e1207cdc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-node-tuning-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "1acbc2bef9ef7ef47478e4bb128ed894216717f8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-node-tuning-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:96486f958381731173c2d766bd247fd6b936af71f5ac4f0f38a1c09e349be09b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-olm-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "458e208434fa186005806e00671ac25012392f6b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-olm-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:df06aeeae3a5c2a2fff6685dc3e46521cd87b0a2b66fcdf53cc2fe33fc2d8ab2"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-openshift-apiserver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "85812363871d64fe8bd5847d24b002d13d5aac45",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-openshift-apiserver-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2ff2efcb9891b146b7105c0109cedc43d2308549067deed9e31e41c48f823130"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-openshift-controller-manager-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "0b26806c4afd016297e9eb612bd9a9746ec0bd8a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-openshift-controller-manager-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1e7839d6937f84fb29ae83c0da96b0e5ea6b533497f3bf758bab42d1f38aa79b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-policy-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "22810075f91276a6504358567abf04db071e23fa",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-policy-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d2044f75612ee266ad0665eed367e9929ba7dec6b15903a02c8d5e473de47245"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-samples-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "eff439a5be9b5815b8ff00c64340dffaa9f84c8c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-samples-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f8da8de1823c4f1237c39036d3fda17b34802334055804d0bc7f0f8c7618565c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-storage-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "76cacefd354f3983af6eee8dc831be6f92e92b11",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-storage-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:55681e7d02d9f60c572ed9057f0013733f0822cb9677fb1763c645fdf6e0b5a0"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-update-keys",
+          "annotations": {
+            "io.openshift.build.commit.id": "3b5c59cc6461663751bc510b4f9f1954ed8c9b50",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-update-keys"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:02f184ac476a896014b57f1ce18f2ce00c908f19257699b9ffa64ca87d190d28"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "cluster-version-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "9fa3b469d7e5e381e6530db1dd9aad63d30139c9",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-version-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e53771edab1eea4b1bb89e936c00b5945c46cfc3a3d26382e72106b947d37255"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "configmap-reloader",
+          "annotations": {
+            "io.openshift.build.commit.id": "ef42823089786e6c4d9d79178e595e15d333e2c7",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/configmap-reload"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:804e6fa005f0256cb703bdad7917571de102d30c2b939198dc966d36163089da"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "console",
+          "annotations": {
+            "io.openshift.build.commit.id": "2658847f0c04d66781748e3d6248c82560c9be59",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/console"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2538fb7709ca68f9ef7d41b725542b4bb9d50e01dac2b40bf1826744879c0765"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "console-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "1bcbc132acb053c53d003a747d8b6764b194e2e0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/console-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:47c6434804cfbf5ab6ea7f342b82bdac59f76e2f3604dd47185f8f4d2ee6b172"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "container-networking-plugins",
+          "annotations": {
+            "io.openshift.build.commit.id": "b295a87b578aec9ad3e64ecb60ddd24456a5d6cb",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/containernetworking-plugins"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:61c35af511386f8db1311941416c8afed86ac830d8b27d24c590780410e723bd"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "containernetworking-plugins-microshift",
+          "annotations": {
+            "io.openshift.build.commit.id": "b295a87b578aec9ad3e64ecb60ddd24456a5d6cb",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/containernetworking-plugins"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fe7e865d6cd2bba15589f6fbcbe0280f5b600aa5059413cabb7d59a85369181f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "coredns",
+          "annotations": {
+            "io.openshift.build.commit.id": "c085be2d42c3e7113cd4fb79e4e877a18c02c4ec",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/coredns"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3e0dbbc211622a9df6c4e766cbf0cf3b87fcce2184a56170977724c4dcf42a4a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-driver-manila",
+          "annotations": {
+            "io.openshift.build.commit.id": "d302314b9de51fde575f81b9b8cebe241680fe04",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-openstack"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2a1ec8c77be4c562bfd4cc78f633032d201d03b6a0d3c46e319ae9e84e7a053c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-driver-manila-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "ac564599111768d06ab6c8347d7397aed7de3ed3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:80a47043306e9d487f87d5933b600317e711690b8f148e1bf0a5fef36564067a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-driver-nfs",
+          "annotations": {
+            "io.openshift.build.commit.id": "f3634bb4086a090c0eb5b0668359fb1a0c48f840",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-driver-nfs"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ede1cb270508e2f22c258c422a485c016461fe4e12372e4aeb765f3d290ea793"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-external-attacher",
+          "annotations": {
+            "io.openshift.build.commit.id": "af02cd29959d8b5dd528e86c86cc9b3c04f0a636",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-external-attacher"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c36c008c9c1d59980ae2067fb9d599d7e0182c811a3f296c99340370803091bc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-external-provisioner",
+          "annotations": {
+            "io.openshift.build.commit.id": "22e2d90605673c89b741ca4f92daa0e746d4c78f",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-external-provisioner"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7b290d71b50e4935be1e1c9218ea817dc1b6a96c2adee1ddf39f0ce6a1764630"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-external-resizer",
+          "annotations": {
+            "io.openshift.build.commit.id": "c14024e931afd121aa89383fc5891bd97ce544e6",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-external-resizer"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3296c953713fd76ecfe4da584dd78ac9bc46b4f3c4943bd057302f753f6dee4b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-external-snapshot-metadata",
+          "annotations": {
+            "io.openshift.build.commit.id": "c341ac0a6fed3796c7653a2d1f9dc84c1a753a18",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-external-snapshot-metadata"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:db96de2faf14c8975156fcd425f33d7937f822637613b47dfa39302bb258bb0a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-external-snapshotter",
+          "annotations": {
+            "io.openshift.build.commit.id": "0f6d62e49e13a1b18c79662b1a7bac751bbd336d",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-external-snapshotter"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0f6be4f1b6f9de4cdd458951476dfb1319fe737130a2756496222b23b210c573"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-livenessprobe",
+          "annotations": {
+            "io.openshift.build.commit.id": "536327ec7ad4d6abbb3f15714e19c82da9742bc6",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-livenessprobe"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7c276596e48e3446167e69e50b1d769373c1a977c1f624120e03babfb5e37c64"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-node-driver-registrar",
+          "annotations": {
+            "io.openshift.build.commit.id": "d2936de6e32c3b2e4441501b4ef0e10fadbaf4d3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-node-driver-registrar"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d9cfa45f12102c37f6fcc2751cda3ab21b36b7de6dfcb894ce2928b6adf0720c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "csi-snapshot-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "0f6d62e49e13a1b18c79662b1a7bac751bbd336d",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-external-snapshotter"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2c2e8236ff234c9d26db645e4deec4fd9f06db8fd06097d7e7d36d544c4f687b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "deployer",
+          "annotations": {
+            "io.openshift.build.commit.id": "682969f6eee555ac283220a285b316301f07c394",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oc",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubectl=1.35.9"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2d4c2344f07cc220ba4cf2892893fe7cf0df78971f82cdfa840bdabac6e8d61b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "docker-builder",
+          "annotations": {
+            "io.openshift.build.commit.id": "c588312e0eef8d8d066aa93c0f9c427dd88af491",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/builder"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4f2e1fd3a86e4cbd5eb93680cba31cd1a632062f928ac5312b2165716c2c0260"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "docker-registry",
+          "annotations": {
+            "io.openshift.build.commit.id": "d1eaa1eea5f44419c062897439fb841fca61c093",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/image-registry"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cb3e3222d47ac8652e2b302bd152319aaaf65132f9e4c6d98eecf6bb43e5f112"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "driver-toolkit",
+          "annotations": {
+            "io.openshift.build.commit.id": "7aa4007a8601bf4bb23b696f580c022f58877223",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/driver-toolkit"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9b767c5a9c6f7a893d568cbb9a284ea28a355a3f089e20350397704679b124c1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "egress-router-cni",
+          "annotations": {
+            "io.openshift.build.commit.id": "7869d6ddce3bbde6ded8a08a3b8634d65d445b95",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/egress-router-cni"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:30b51fb6cb3d30155bbe0669bd0acbe89451e2c7d65017694490aa276fe9faac"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "etcd",
+          "annotations": {
+            "io.openshift.build.commit.id": "198fd5c3a21cd4015ce020b5ea9114bfc097c630",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/etcd"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7145c7d512ddad2aa42da95db215a67997fdce7411123ccfc1264ba3d45689bf"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "gcp-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "85bdbf855e72d276f2ba82b4760b08215e17151a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-gcp"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fdc8671c122771fba16c19da914ceb3d68b41d2a105eeb41fce3ac1cca1ef76c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "gcp-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "22a8eedcf636c63c046c51144ed8459a2583db75",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-gcp"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:aa4e19bde779646cfa48fdfb41edfff1cd3f45149ae5e7d0fa266f1b696bfb19"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "gcp-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "24f711b4924007ec24ac892260a4abd719067e01",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-gcp"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:5c8319e31da0769bfa3827c2ad166ca1f9b817eda6197d5833383d1cba351e67"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "gcp-pd-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "0df4b63d454ad2467dc0207f32ea041028cee27b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/gcp-pd-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:24614cd3397a424b6471929982ae9052d844f69c9a401d03af4d0b666c14f864"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "gcp-pd-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "634236308866d100c44b683afb85ee0cf8f195d9",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/gcp-pd-csi-driver-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:54fcaa5fe78d9a9b323c1a6962b3d6833274e2410e6c2c505a8460e73c242b0f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "gcp-workload-identity-federation-webhook",
+          "annotations": {
+            "io.openshift.build.commit.id": "e07402fa2f51dab68a70bffb43ac15477edb6e74",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/gcp-workload-identity-federation-webhook"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:dc2f7d46564d648a184a30fcfc860b206e27e87ac5a52cac9f20014158bfb5b9"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "haproxy-router",
+          "annotations": {
+            "io.openshift.build.commit.id": "61ccd520dd350378d38be0c81b388d438f5af84c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/router"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3df84d52e96269d09b074bee5b53ba7ddf9ce593a6af8bc79d53f6e82ce36b22"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "hyperkube",
+          "annotations": {
+            "io.openshift.build.commit.id": "20f76e16e60f32cfefe98bff21da53df9adedf45",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift-priv/kubernetes",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubernetes=1.35.10"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4b1dd3f5c1626cf5e68d02f390742ebb48bd5745f107e1ac7254c5bc4e3af582"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "hypershift",
+          "annotations": {
+            "io.openshift.build.commit.id": "6e025d190c5e11ce766f3b167c7b1eb499521efa",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/hypershift"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3f3f22f4eb0b3bcc5685170296a2ca5c42759e9cdb8124021f6ae864c9cc468d"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ibm-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "5575bead2eb27f1a76e64dca4ee4971c4130928b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-ibm"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:62f0f1fae28130f892626f13fdfef4adfba933c653fea7213db21a619f763820"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ibm-vpc-block-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "810d4b09eebe6ac2a9dba28d6f5d95c9d270b5dd",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ibm-vpc-block-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:deb5b40f98ec36fe6e640c2fff523f6677ed77fce7dce301a73b058592f011c0"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ibm-vpc-block-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "9b4f32d075e22074bfc22b979e7a21983955be70",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ibm-vpc-block-csi-driver-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:30a415310aaaa1fcf2a5e4aee92365a28353c4aa1101985026afecafccfd4797"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ibmcloud-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "e0db01b183082bb2b1969db953739529981f16ac",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-ibmcloud"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6b2508a31b599760b640b33466b668d15ee8b2ff7f5ec83c73216afbe8d7c832"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ibmcloud-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "ee7db9abd9105c9079fcad144913c61469d1e017",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-ibmcloud"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:77389ab75f71c2e38bd14e9f5d1de36b902739964945fd525de9dc032af3a78b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "insights-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "eee0e362c0ca25740efc59709986d9fe7eeb0173",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/insights-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:21bc18c5fc247f4dd2b8dccf6ebf4573d9975e6786cf564ff49c6a89df1b505c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "insights-runtime-exporter",
+          "annotations": {
+            "io.openshift.build.commit.id": "72bc9edaa338bf07d90c6dd6c2f631cbcd24ab9b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/insights-runtime-extractor"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6746ff805bb1fba6ed60768188f3c9a935ec946513b3935695781fff985ef718"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "insights-runtime-extractor",
+          "annotations": {
+            "io.openshift.build.commit.id": "72bc9edaa338bf07d90c6dd6c2f631cbcd24ab9b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/insights-runtime-extractor"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3978c8c3f5a68e219343d72cbfdb0670fa03f7442242d748117a0d61046a4431"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "installer",
+          "annotations": {
+            "io.openshift.build.commit.id": "b0e30506bd5864ec523db86e8ea3d3c66176a8f2",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/installer"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1a5b3d79b9e8d26ad88f7726d965e0ec3ca33561264a1220e50d77f5a01891e8"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "installer-artifacts",
+          "annotations": {
+            "io.openshift.build.commit.id": "b0e30506bd5864ec523db86e8ea3d3c66176a8f2",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/installer"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b9d4ddca282c514651b0bc398262caa558b611f01af7b3bfad5135ba36cc3eae"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ironic",
+          "annotations": {
+            "io.openshift.build.commit.id": "69e45d1ca058bdd4a1f5eed5f88714bb4e811558",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ironic-image"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0a652d9f3e6d697706dffa688d945ec3e4fc123bc85b8f2e9fc40a67e3914c37"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ironic-agent",
+          "annotations": {
+            "io.openshift.build.commit.id": "be386561e40cc3bb56ddd05fbf73a7c9ead5198c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ironic-agent-image"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:be661593ecf78354204e69bfdc1d0ddb665bcc1c87769b1b42d564fd52a8dc9e"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ironic-machine-os-downloader",
+          "annotations": {
+            "io.openshift.build.commit.id": "ffe2738eac84a34415c17f4921f7ae2b78c5bfb5",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ironic-rhcos-downloader"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:cfed34dba08a8343f8d4242ab13a67ba8cd02ae4543c2eb83a1feaf0d3b63a54"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ironic-static-ip-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "a379d09f228d93f2beab1c73d67764c64b21e3cb",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ironic-static-ip-manager"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c59b7ec4aa4520f940222073d17baaa0fb1b57858ef3c446ceb521721d52ac44"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "keepalived-ipfailover",
+          "annotations": {
+            "io.openshift.build.commit.id": "d6a9ffc8bd60573ca6e343dce14a964ba67f6c24",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/images"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:794b2e8c2d8af7d6cb3883535e5b1b382491dcb64caa5f8a85305f3dfd953807"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kube-metrics-server",
+          "annotations": {
+            "io.openshift.build.commit.id": "d37515b7cd709d513c428c3754aad66ce97e818b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kubernetes-metrics-server"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f5753eda71f6e3de5b922a20770801327d0304472f981e5acba3ccc7e1320b91"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kube-proxy",
+          "annotations": {
+            "io.openshift.build.commit.id": "4d7864576af25b833ffb9633360b2a4e36c14605",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kubernetes"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:28f0849a08cb5d277cfec23caa138b32940a3147f8c99d3faddc7da8c9f766fe"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kube-rbac-proxy",
+          "annotations": {
+            "io.openshift.build.commit.id": "e87dbe50ad6bf76fd649b688de49024e3c18a1fc",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kube-rbac-proxy"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7de09089cbedefa1bdc705482b3657b07ad5a8fcf3806ddcf3414e71dce5cd9b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kube-state-metrics",
+          "annotations": {
+            "io.openshift.build.commit.id": "0ad71b934f4d4620df914c25926a5c7242dfd9c9",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kube-state-metrics"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ec2bada6b942b8c269dcb06b4d9983a8fa1c216c216a6d7f0c3cffdad725909c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kube-storage-version-migrator",
+          "annotations": {
+            "io.openshift.build.commit.id": "011ac052b84dc897b1facf9a269180369e29ea77",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kubernetes-kube-storage-version-migrator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9d89334a2315226d9d3e5182c330ce56fb4cacc6d6ed7cc3691ab276931cf007"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kubevirt-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "1c35a60ab2124ae2f4cac053be9e2d41da8a0ed0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-kubevirt"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:18383cf267d8fa4e145860c565d5e81ee76f7d6a4b6c588ecdd3a60d9342b741"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "kubevirt-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "a831cfeb985e16fbca6eb6030a4ed0e9d93604d6",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kubevirt-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:41d2906e5dd3b86cb7e679189f1e8d205b00595f2df90008b1e8659575bd2376"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "machine-api-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "95b33cd60fde2a254c23bced3ee9f4bf988230e7",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3e6d23ad473efe08d5659acda9b478572aba5c1293fa8514186dfacca1a01a61"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "machine-config-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "f1ed8069ffdeab486cc2b572cfe50114e1920ce6",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-config-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2ba12a7ddd6d64acbb5ee01094204b96111b941573767e454a3fb0137b5b5979"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "machine-image-customization-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "f4f185be6d0a331d881818891db0878f40d91718",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/image-customization-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:765d1f80b45a925ad1c9e4cc06b4a4c9b690369584bbd47fc2a87287e7e9b3d9"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "machine-os-images",
+          "annotations": {
+            "io.openshift.build.commit.id": "e5342c9905a94069e6801737dd6aeddfb74bbac4",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-os-images"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:178ef37449f94acc450873852a391e1c4613f469c7062e613ca825c9e37e4003"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "metallb-frr",
+          "annotations": {
+            "io.openshift.build.commit.id": "943578e55487fc99389a36e0b50ee3e02101050e",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/frr"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:28f6198a45bd587eaa4f135e1d6a0d11f331d3578dfb07e2df06c716ea089237"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "monitoring-plugin",
+          "annotations": {
+            "io.openshift.build.commit.id": "cf5a85a43668aeee7e989a93fb69ce109c4c9a19",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/monitoring-plugin"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fec96a15dd0c7edf80b6b767660a9e125598fc6e51b34df7d7409be93ec9e11f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "multus-admission-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "9a306e2c31918eb50270e31919fcc0d291ea449e",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/multus-admission-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7c4102d8b60531b4d0515f64cf91519b3638477f35624c84c1a1e9c8b736cd73"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "multus-cni",
+          "annotations": {
+            "io.openshift.build.commit.id": "172fe464e37399dbafd19783dfd1c31672da79c4",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/multus-cni"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d04066e50556b9b236aa189fa85613285b6b98dbbf8efcabd4c779a816e07f88"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "multus-cni-microshift",
+          "annotations": {
+            "io.openshift.build.commit.id": "172fe464e37399dbafd19783dfd1c31672da79c4",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/multus-cni"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:81ba175d57f05a0f97313abc540b37ad27bed7d5c60c14262033dc52b0154c23"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "multus-networkpolicy",
+          "annotations": {
+            "io.openshift.build.commit.id": "e21b389d60b04eaff6ecc997de2c96e40544000d",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/multus-networkpolicy"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:bae2b33759bebfc97092036d16fff5cd7d0847a5223eb0c714e8be99195951de"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "multus-route-override-cni",
+          "annotations": {
+            "io.openshift.build.commit.id": "3579b135af9dde1411c66b139fc02695cf51c657",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/route-override-cni"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:91689afa0987786c22be19e5e521010d2bebbe2c1e675aca1cf8a1c7f1049bf3"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "multus-whereabouts-ipam-cni",
+          "annotations": {
+            "io.openshift.build.commit.id": "46dd300c07d255614f1c4cf92a9ff464505007c8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/whereabouts-cni"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7aad13816422c2898899a15531009e9fb8b03ee57b7abc6f7d00c43726d306be"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "must-gather",
+          "annotations": {
+            "io.openshift.build.commit.id": "6d3d1acef27d4ac41ccfa988e3079fdc0a311a62",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/must-gather",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubectl=1.35.9"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ecbf32d4159e02969157f886b3685f3e44c5650b0d648bdba1649a14e42bed88"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "network-interface-bond-cni",
+          "annotations": {
+            "io.openshift.build.commit.id": "3f9d1810c3b385b6a7d05724c78d254e17965f0e",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/bond-cni"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:091a0575f0b722ceacda21a3d8bf9a5c13e1a9af437fda6b0aa5f0cbdbad999a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "network-metrics-daemon",
+          "annotations": {
+            "io.openshift.build.commit.id": "3b50c41a00928e4fc4397773e352a226eb287a17",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/network-metrics-daemon"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:7f001b719c97468e5c0e77dc964d120b41cee2177216a545652c41c42ca29eee"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "network-tools",
+          "annotations": {
+            "io.openshift.build.commit.id": "a5e0ff51520d82081d8acf6a450441bafdfb68a4",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/network-tools",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubectl=1.35.9"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:76a11c3af32b138e253f25988274e670ae3155001f19cbfb8343cb4e22a4595a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "networking-console-plugin",
+          "annotations": {
+            "io.openshift.build.commit.id": "de3b04c61dec06bbfd65e3607dd72cc780dd629d",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/networking-console-plugin"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca4bd66d208e17ebaa6a78057263bbc740674cab500046aae116115ab70072a8"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "nutanix-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "8dca1edcdc6b58e8899d2a7054fea919bf6fba93",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-nutanix"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:fe73fa711882e61b9b60b2c74d71006d159e59a5115958b6c13f52cd2a577548"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "nutanix-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "0160e3ca390e80bc2c0807e25bbe640da5f3b56a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-nutanix"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4973d5846ea9d549d6cfb9680527d93539e4569e7f60948950cb34509dab601f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "oauth-apiserver",
+          "annotations": {
+            "io.openshift.build.commit.id": "e36e6e72537fc3359b6f384495d6aa50d406f201",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oauth-apiserver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:507ba41e9420e1e8b7e7e2e009213da981fdc9ef043519b030e900a276d092e1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "oauth-proxy",
+          "annotations": {
+            "io.openshift.build.commit.id": "c989d2cf39b07d348ca27c9675d41deb6fadf23b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oauth-proxy"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b99792ce72d276776ff0abd7eb971f70f21601f0172d83155a37ae52bcf343c2"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "oauth-server",
+          "annotations": {
+            "io.openshift.build.commit.id": "ab5a6a6c8b01e007c705cff7e9df016ff401685e",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oauth-server"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3dff6f7b1265dcf373701fb15160d11efb1cf215055efd7e593046806ff0053f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "oc-mirror",
+          "annotations": {
+            "io.openshift.build.commit.id": "7860a5e7f0707a3d8d8729586e8313a41983008d",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oc-mirror"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:395a51b19930b7875e77ea531565675523d32c13dfc24da5d9bf8909f2eee2fe"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "olm-catalogd",
+          "annotations": {
+            "io.openshift.build.commit.id": "e7528435ef8f93fd33ce3f90c23d97323d17b3a8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/operator-framework-operator-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4300db3181f575f5b4c9a04ec1c473dbd68037e8900bcdafac9c77745eb1adcc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "olm-operator-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "e7528435ef8f93fd33ce3f90c23d97323d17b3a8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/operator-framework-operator-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f7bd9019697e3240082a23dc8ca623d76e672be884a7cfa033c9698a272cc08f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openshift-apiserver",
+          "annotations": {
+            "io.openshift.build.commit.id": "b09c7395f832a89a8376e0a165fb48600b0063ac",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/openshift-apiserver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f5bc2bb6af465e70d64b4a27d0314c97b8bfd2d2fd4152eeb8d2c02c4739c03b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openshift-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "f33af2098ca26cd602b452645e29e3072088e6cc",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/openshift-controller-manager"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:2d573628197ff6b78e3c244cda03fefe461e9f7bbb28dedb7d4360fa39288701"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openshift-state-metrics",
+          "annotations": {
+            "io.openshift.build.commit.id": "9ec0c2fb3c72a63ac7dea4f0b8c97f4456fe8315",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/openshift-state-metrics"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f89b71a71ba9129dc7bd1c1d3e5c1b95bce5910ae3e4b64225086ec5387f7755"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openstack-cinder-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "d302314b9de51fde575f81b9b8cebe241680fe04",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-openstack"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:60a4d6b52430cb26c468806890af53ab42126e658e8baca65d32ffd8793a76dc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openstack-cinder-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "ac564599111768d06ab6c8347d7397aed7de3ed3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/csi-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:77a67deaa1fcae88816d67989b35c036948eee0cf1b29f73d16f7f7d4e7389b5"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openstack-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "d302314b9de51fde575f81b9b8cebe241680fe04",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-openstack"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:32025fbad8a87e9e9a4b0c7c69fa3207fe0bd6b4e9f460f78578b5bacf5fb141"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openstack-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "1def3b9d3ac9f9deb40ae2dda216503b66fe9f8e",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-openstack"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b2d15898deea7e62a1f3eb993dd4b4dde861e524c035e46bb95c19c033c952e0"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openstack-machine-api-provider",
+          "annotations": {
+            "io.openshift.build.commit.id": "de589227d64ddb4dcc4d9805d5e695b7a763acb0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-openstack"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:87427e9ef10768883ac2e5613c820e5eeaf7ea6f2c36090e44b0d943cedbd9db"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "openstack-resource-controller",
+          "annotations": {
+            "io.openshift.build.commit.id": "4772092495c2afdcaa4d363a5765c475f73199b0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/openstack-resource-controller"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:85b5e5937a35966348529abf8bacc820d152dfb1f1db03edd3447cbab3cf2deb"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "operator-framework-tools",
+          "annotations": {
+            "io.openshift.build.commit.id": "4be0cbe0a8f1ddec542d05aced8aabb835a831c8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/operator-framework-olm"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:18cc8de46c56354f77ebf17914235fc792fc65aadbecc191981e135e377007be"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "operator-lifecycle-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "bcf2d9cf09bd8b7a7e2da98ab9c48538e0573e3f",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift-priv/operator-framework-olm"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:3893f5647446959236ab57802ae7a728b8fa77520bc595457117f041acb63725"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "operator-marketplace",
+          "annotations": {
+            "io.openshift.build.commit.id": "4829f68faa957a8ef89a55d92ecd9a67ed87f5b9",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/operator-framework/operator-marketplace"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:424d134e57e111b419656f1e14466c6712f731cd68bae64aa466c7af13d15621"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "operator-registry",
+          "annotations": {
+            "io.openshift.build.commit.id": "4be0cbe0a8f1ddec542d05aced8aabb835a831c8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/operator-framework-olm"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:96dbf916ca651cfb8dfd45feb82db8be473a0cdc276cbe6e8c92f29b4834aa93"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ovn-kubernetes",
+          "annotations": {
+            "io.openshift.build.commit.id": "c5a1a1ba2d92defe6245caaa342cb021ba311fd3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ovn-kubernetes"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0c1d06726af37e50dc19e741207d8221f7c0700258813eeb40b09c84ecc0d8f5"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "ovn-kubernetes-microshift",
+          "annotations": {
+            "io.openshift.build.commit.id": "c5a1a1ba2d92defe6245caaa342cb021ba311fd3",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ovn-kubernetes"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:6b8b0a6e8b3e10f726851b740e9027ea6cca96aab5d8181f45e48b4d82748e2f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "pod",
+          "annotations": {
+            "io.openshift.build.commit.id": "4d7864576af25b833ffb9633360b2a4e36c14605",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/kubernetes"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f74e945b6b49e42b07a9305993a9f0cc5a8d7e4f3fc1f2204a48eb8c174affc1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "powervs-block-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "19728342560de1cb83467f2ae1b1d3d274a8d5f8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ibm-powervs-block-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b890f255fa8b671cade6d3d2521afd089035d8907a5dcde5a0bc7ff1a769dc3f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "powervs-block-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "8134ea30e28819f1e24bbb546f1c95733313f03a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/ibm-powervs-block-csi-driver-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4d43f5ea9d087b1e711fc090c051dc6b87cfb13270d9d36ab11f39e488b0179b"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "powervs-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "f0ee901cecc86da0668e1ac8ed4b9e098cd7d7df",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-powervs"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e98855d111874cf70112ef1da096b3bd5a1d060be93448981791b99df15d0c2c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "powervs-machine-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "de7331f07e4b1619a0412661b9b199ce65b84c98",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/machine-api-provider-powervs"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d608df3d22a1f2171a73e98ed78c023f07ec5a0f460a0e21794a378a42fd6cff"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prom-label-proxy",
+          "annotations": {
+            "io.openshift.build.commit.id": "1251483937e089dd6b50871308a9f55e33258e30",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/prom-label-proxy"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:298f081d36407d6827ad28cb8cc44ad360466f9e3cec40ab0480d297dc59dfca"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prometheus",
+          "annotations": {
+            "io.openshift.build.commit.id": "e364d72f2aa068792c1fdf5473d80c49d67d9137",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/prometheus"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b6d2f0ab76957bb08e84c57d0ad178e19fa16ea1f1296941965ee9f6958e81ac"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prometheus-alertmanager",
+          "annotations": {
+            "io.openshift.build.commit.id": "08b9320a09acf74ed3d558d6fe47232281c29b4b",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/prometheus-alertmanager"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:60a25522f0d6268e41c395b3c623a59abe15bc37f406dce8f1af916f0fb2a089"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prometheus-config-reloader",
+          "annotations": {
+            "io.openshift.build.commit.id": "451ae0aacec8c684cde78353b5ec7d68f12cb8d0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/prometheus-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c400ffb5cbf8a63ec6de29f717af616d7e3d42ec20c88c929848145bc3c557ee"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prometheus-node-exporter",
+          "annotations": {
+            "io.openshift.build.commit.id": "4c1954f5c59a1bdacda6ade71dfe8338b4e33fe0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/node_exporter"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a8b57b6b88532dacfffc40e42c43e7fa72b44ea7e3626a3f0b9930fe462346f1"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prometheus-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "451ae0aacec8c684cde78353b5ec7d68f12cb8d0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/prometheus-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:ca13b7fec9b9f2834b00cc13e3325c5bcef50493490d8028f4ce9b1247d63720"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "prometheus-operator-admission-webhook",
+          "annotations": {
+            "io.openshift.build.commit.id": "451ae0aacec8c684cde78353b5ec7d68f12cb8d0",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/prometheus-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:98faf25f40d6d0c92bcc45e095a17b77ad6ab47a639e7785b137a4cff849ee31"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "rhel-coreos",
+          "annotations": {
+            "io.openshift.build.commit.id": "bf8202686c7e9e9b648ac8fb0d2faec84698d130",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/os",
+            "io.openshift.build.version-display-names": "machine-os=Red Hat Enterprise Linux CoreOS 9.8",
+            "io.openshift.build.versions": "machine-os=9.8.20261123-0"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:c321d031bcdd40ea537ad694537d3c47969b40a18a5bde2f840528035f1220be"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "rhel-coreos-10",
+          "annotations": {
+            "io.openshift.build.commit.id": "bf8202686c7e9e9b648ac8fb0d2faec84698d130",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/os",
+            "io.openshift.build.version-display-names": "machine-os=Red Hat Enterprise Linux CoreOS 10.2",
+            "io.openshift.build.versions": "machine-os=10.2.20261118-0"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:27b4538aa14e55547c41f51d9212d836a0160a42ae2ed7b69fccd7a19eacf133"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "rhel-coreos-10-extensions",
+          "annotations": {
+            "io.openshift.build.commit.id": "bf8202686c7e9e9b648ac8fb0d2faec84698d130",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/os"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a52783ed469e47b23ea91813ef21875d846180a37ec09c14ab0bddbb51c0d330"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "rhel-coreos-extensions",
+          "annotations": {
+            "io.openshift.build.commit.id": "bf8202686c7e9e9b648ac8fb0d2faec84698d130",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/os"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:80949d5058b3a9918aebed1fb1efa7eaea88b785e1d4eba3fd3194edcdb4ba02"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "route-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "c2021f0df34b60ddbfb51bc64aae5ee01ca8cbc9",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/route-controller-manager"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e9a6e34224e2bf8291117f206aac18b11f778c7120419c15d4c0136632b20013"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "service-ca-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "4ece83101d3f1422273979aaa7d15bc225530b7a",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/service-ca-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:a094b5e545759f6bb6303ff6a7f475e7bec71c3cbd081348e62f24d0dd0c7672"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "telemeter",
+          "annotations": {
+            "io.openshift.build.commit.id": "877054b0d93f48149bdb1e2af2d7c0155767e90c",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/telemeter"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b4ecef2d3e59b43e28752311b6f78a8766da0db02e4752328f681e562184ee8f"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "tests",
+          "annotations": {
+            "io.openshift.build.commit.id": "8ce889c363867ed2ab7fdd87d0e1f1d7e74818de",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/origin",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubernetes-tests=1.35.1"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e7085b7afa2ff902a188f6edc38b8644ff89b438948a7fdd2216877da395f418"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "thanos",
+          "annotations": {
+            "io.openshift.build.commit.id": "1d4b613de56ab69d4f774160bee792d54371de01",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/thanos"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1902254584ef626403426218f8364e0248e5b05417ad9735e5c1313a40552da6"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "tools",
+          "annotations": {
+            "io.openshift.build.commit.id": "682969f6eee555ac283220a285b316301f07c394",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/oc",
+            "io.openshift.build.version-display-names": "",
+            "io.openshift.build.versions": "kubectl=1.35.9"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:e3d7fa6d36d4630a9b15f1c9b2ec61c614939d144ac829e9bc0123983d38f6a0"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "volume-data-source-validator",
+          "annotations": {
+            "io.openshift.build.commit.id": "5c71875a3abb6926be8ae3489171a5e14b734ed8",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/volume-data-source-validator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:b975a077a096f60c68d39f74ebdb1a49bdbd58a3f310bc6f16241706920457a3"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "vsphere-cloud-controller-manager",
+          "annotations": {
+            "io.openshift.build.commit.id": "8a957ee21816eeae84f4bd479f9b962101b23d69",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cloud-provider-vsphere"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:1ce9a2725e51bd281314b21c64581afb8ca43a7480c6c14586b7d89e8889fb99"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "vsphere-cluster-api-controllers",
+          "annotations": {
+            "io.openshift.build.commit.id": "cc78ca43c14dcb3616c594fc0b92833a8252e4a5",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/cluster-api-provider-vsphere"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:0a55a71fbfa87d0e1a5ced24e88fea58f301c80a2a39a0317c50aa8cdbe63c9a"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "vsphere-csi-driver",
+          "annotations": {
+            "io.openshift.build.commit.id": "a267a1b211756adc590add702ce90e608fb314ea",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/vmware-vsphere-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:f807eb9d799cf2f66745c9ac63a7ba29c7a6e432a2605a215484eeab17cc0444"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "vsphere-csi-driver-operator",
+          "annotations": {
+            "io.openshift.build.commit.id": "55bf9e8ab6849212e5ebbdd996f1e0e66d05b2eb",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/vmware-vsphere-csi-driver-operator"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:020d81408d275d0b74709861c767ba19edd38705a6c1a2b4ad1b759004edddbd"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "vsphere-csi-driver-syncer",
+          "annotations": {
+            "io.openshift.build.commit.id": "a267a1b211756adc590add702ce90e608fb314ea",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/vmware-vsphere-csi-driver"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:9e4e172bd02d9c191b1d5a3f74f2253dea64b05f81968236a73edd89667cbdcc"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        },
+        {
+          "name": "vsphere-problem-detector",
+          "annotations": {
+            "io.openshift.build.commit.id": "af9bd56a4e5a0f336ac78c62d206fde7b8227159",
+            "io.openshift.build.commit.ref": "",
+            "io.openshift.build.source-location": "https://github.com/openshift/vsphere-problem-detector"
+          },
+          "from": {
+            "kind": "DockerImage",
+            "name": "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:d593d37c6a5e632ebf78de7f4649db93ed4a682489cdc131f8fe08785a61950c"
+          },
+          "generation": null,
+          "importPolicy": {},
+          "referencePolicy": {
+            "type": ""
+          }
+        }
+      ]
+    },
+    "status": {
+      "dockerImageRepository": ""
+    }
+  },
+  "versions": null,
+  "displayVersions": {
+    "kubectl": {
+      "Version": "1.35.9",
+      "DisplayName": ""
+    },
+    "kubernetes": {
+      "Version": "1.35.10",
+      "DisplayName": ""
+    },
+    "kubernetes-tests": {
+      "Version": "1.35.1",
+      "DisplayName": ""
+    },
+    "machine-os": {
+      "Version": "10.2.20261118-0",
+      "DisplayName": "Red Hat Enterprise Linux CoreOS 10.2"
+    }
+  },
+  "versionsTags": {
+    "kubectl": "tools",
+    "kubernetes": "hyperkube",
+    "kubernetes-tests": "tests",
+    "machine-os": "rhel-coreos-10"
+  },
+  "images": null,
+  "warnings": null
+}

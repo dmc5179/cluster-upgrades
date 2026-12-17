@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environment-specific notes and anything credential-like (never commit)
+LOCAL-NOTES.md
+*.kubeconfig
+kubeconfig*
+pull-secret*
+auth.json
+config.json
+*.pem
+*.key
+
+# Local run output
+*.log
+/tmp/

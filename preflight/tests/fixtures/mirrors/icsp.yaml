@@ -1,0 +1,9 @@
+apiVersion: operator.openshift.io/v1alpha1
+kind: ImageContentSourcePolicy
+metadata:
+  name: legacy
+spec:
+  repositoryDigestMirrors:
+    - source: registry.redhat.io/ubi9
+      mirrors:
+        - mirror.example/ubi9

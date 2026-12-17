@@ -1,0 +1,9 @@
+{
+  "apiVersion": "v1", "kind": "List", "items": [
+    {"metadata":{"name":"web-terminal","namespace":"operators"},"spec":{"name":"web-terminal","channel":"fast","source":"redhat-operators","sourceNamespace":"openshift-marketplace"},"status":{"installedCSV":"web-terminal.v1.16.0","currentCSV":"web-terminal.v1.16.0","installPlanRef":{"name":"web-plan"}}},
+    {"metadata":{"name":"devworkspace","namespace":"operators"},"spec":{"name":"devworkspace-operator","channel":"fast","source":"redhat-operators","sourceNamespace":"openshift-marketplace"},"status":{"installedCSV":"devworkspace-operator.v1.1.1","currentCSV":"devworkspace-operator.v1.1.1"}},
+    {"metadata":{"name":"gitops","namespace":"gitops"},"spec":{"name":"openshift-gitops-operator","channel":"latest","source":"redhat-operators","sourceNamespace":"openshift-marketplace"},"status":{"installedCSV":"openshift-gitops-operator.v1.20.0","currentCSV":"openshift-gitops-operator.v1.23.0"}},
+    {"metadata":{"name":"web-terminal-wrong-plan","namespace":"other"},"spec":{"name":"web-terminal","channel":"fast","source":"redhat-operators","sourceNamespace":"openshift-marketplace"},"status":{"installedCSV":"web-terminal.v1.16.0","currentCSV":"web-terminal.v1.16.0","installPlanRef":{"name":"wrong-plan"}}},
+    {"metadata":{"name":"absent","namespace":"operators"},"spec":{"name":"absent-operator","channel":"stable","source":"redhat-operators","sourceNamespace":"openshift-marketplace"},"status":{"installedCSV":"absent-operator.v1.0.0","currentCSV":"absent-operator.v1.0.0"}}
+  ]
+}

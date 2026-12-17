@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Read-only oc fake backed by tests/fixtures/ocp-cluster."""
+import os
+import sys
+
+
+def emit(name):
+    root = os.environ["PREFLIGHT_FAKE_OC_FIXTURES"]
+    with open(os.path.join(root, name), encoding="utf-8") as stream:
+        sys.stdout.write(stream.read())
+
+
+args = sys.argv[1:]
+if args[:2] == ["get", "imagedigestmirrorset,imagetagmirrorset,imagecontentsourcepolicy"]:
+    emit("mirror-rules.json")
+elif args[:4] == ["get", "configmap", "-n", "openshift-config-managed"]:
+    name = os.environ.get("PREFLIGHT_FAKE_SIGNATURES", "signatures.json")
+    emit(name)
+elif args[:4] == ["get", "clusterversion", "version", "-o"]:
+    emit("clusterversion.json")
+elif args[:3] == ["adm", "release", "info"]:
+    emit("../ocp/release-4.22.25-x86_64.json")
+else:
+    print("fake oc: unexpected arguments: " + " ".join(args), file=sys.stderr)
+    raise SystemExit(2)

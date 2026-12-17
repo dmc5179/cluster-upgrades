@@ -1,0 +1,24 @@
+# oc-mirror v2 style output
+---
+apiVersion: config.openshift.io/v1
+kind: ImageDigestMirrorSet
+metadata:
+  name: oc-mirror
+spec:
+  imageDigestMirrors:
+    - mirrors:
+        - mirror.example:8443/ocp4/openshift4
+        - 'backup.example/ocp4/openshift4' # ordered fallback mirror
+      source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+      mirrorSourcePolicy: NeverContactSource
+---
+apiVersion: config.openshift.io/v1
+kind: ImageTagMirrorSet
+metadata:
+  name: oc-mirror
+spec:
+  imageTagMirrors:
+    - source: registry.redhat.io/redhat
+      mirrors:
+        - "mirror.example:8443/redhat"
+      mirrorSourcePolicy: AllowContactingSource

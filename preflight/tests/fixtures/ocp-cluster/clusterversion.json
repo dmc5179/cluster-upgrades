@@ -1,0 +1,14 @@
+{
+  "apiVersion": "config.openshift.io/v1",
+  "kind": "ClusterVersion",
+  "metadata": {"name": "version"},
+  "status": {
+    "desired": {"version": "4.22.10"},
+    "history": [{"state": "Completed", "version": "4.22.10"}],
+    "conditions": [
+      {"type": "Upgradeable", "status": "True", "message": "Cluster is upgradeable"},
+      {"type": "Failing", "status": "False", "message": "No failure"},
+      {"type": "Progressing", "status": "False", "message": "Cluster is stable"}
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "metadata": {
+        "name": "web-terminal.v1.16.0",
+        "labels": {"operators.coreos.com/web-terminal.openshift-operators": ""}
+      },
+      "spec": {"version": "1.16.0"}
+    },
+    {
+      "metadata": {
+        "name": "devworkspace-operator.v0.30.0",
+        "labels": {"operators.coreos.com/devworkspace-operator.openshift-operators": ""}
+      },
+      "spec": {"version": "0.30.0"}
+    }
+  ]
+}

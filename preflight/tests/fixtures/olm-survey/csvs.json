@@ -1,0 +1,1 @@
+{"apiVersion":"v1","kind":"List","items":[{"metadata":{"name":"web-terminal.v1.16.0","namespace":"operators"}},{"metadata":{"name":"devworkspace-operator.v1.1.1","namespace":"operators"}},{"metadata":{"name":"openshift-gitops-operator.v1.20.0","namespace":"gitops"}}]}

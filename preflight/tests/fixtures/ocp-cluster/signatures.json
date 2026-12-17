@@ -1,0 +1,12 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [{
+    "apiVersion": "v1",
+    "kind": "ConfigMap",
+    "metadata": {"name": "signature-e753f017", "namespace": "openshift-config-managed"},
+    "binaryData": {
+      "sha256-e753f017d635ed0d1f9a2c11e2a4737da00d6752851c488eb048ce2a04f5c0ce-1": "c3ludGhldGlj"
+    }
+  }]
+}

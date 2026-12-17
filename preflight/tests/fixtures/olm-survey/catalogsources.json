@@ -1,0 +1,1 @@
+{"apiVersion":"v1","kind":"List","items":[{"metadata":{"name":"redhat-operators","namespace":"openshift-marketplace"},"spec":{"image":"registry.example/redhat-operator-index:v4.22"}}]}
